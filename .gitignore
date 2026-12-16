@@ -1,0 +1,35 @@
+# Build output
+build/
+out/
+dist/
+*.apk
+*.ap_
+*.dex
+*.class
+
+# Local configuration and signing keys
+local.properties
+debug.keystore
+*.keystore
+*.jks
+.env
+
+# Logs and archives
+*.log
+*.tmp
+backup/
+
+# IDE and editor files
+.gradle/
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,91 @@
+TLS Fix
+Copyright (C) 2026 Stounium
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Full project license text: LICENSE (GNU General Public License v3.0).
+
+Third-party components remain under their respective licenses below; they
+are compatible with GPLv3, and their full license texts are in licenses/.
+
+This project bundles or uses the following third-party components:
+
+1. Conscrypt 2.6.0 (org.conscrypt:conscrypt-android:2.6-alpha2)
+   Copyright Google LLC and contributors.
+   Licensed under the Apache License, Version 2.0.
+   License: licenses/Conscrypt-LICENSE.txt
+   Source: https://github.com/google/conscrypt
+
+   Included as assets/conscrypt.jar (Java classes dexed from the AAR) and
+   lib/<abi>/libtlsfixjni_1_0.so (native library from the AAR). The AAR's
+   classes.jar is also kept as libs/conscrypt-2.6-alpha2-renamed.jar for
+   reference/reproducibility.
+
+   Changes made for TLS Fix:
+   - NativeCryptoJni was changed to load "tlsfixjni_1_0" instead of
+     "conscrypt_jni".
+   - The JNI library was renamed from libconscrypt_jni.so to
+     libtlsfixjni_1_0.so and its SONAME was patched to match.
+   - Java classes were converted to Dalvik format (assets/conscrypt.jar).
+
+2. BoringSSL (statically linked inside libtlsfixjni_1_0.so)
+   Copyright The BoringSSL Authors.
+   Licensed under the Apache License, Version 2.0.
+   License: licenses/BoringSSL-LICENSE.txt
+   Source: https://boringssl.googlesource.com/boringssl/
+   Commit: f91f1447397c6719f9774dfb8e67329378e1f3d3
+   (version reported by org.conscrypt.conscrypt.properties in Conscrypt 2.6)
+
+   No source changes were made to BoringSSL by TLS Fix.
+
+3. Mozilla CA root certificates (assets/cacerts.pem)
+   Copyright Mozilla Contributors and the respective CA operators.
+   Public CA certificates from the Mozilla CA Certificate Program.
+   License/attribution: licenses/Mozilla-CA.txt
+   License text: licenses/MPL-2.0.txt
+   Policy: https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/
+
+4. JustTrustMe hooks (JustTrustMeHooks.java, ExtendedTrustManagerImpl.java)
+   Ported from JustTrustMe master version .3 by Fuzion24 and contributors.
+   Copyright 2019 Ryan Welton.
+   Licensed under the Apache License, Version 2.0.
+   License: licenses/JustTrustMe-License.md
+   Source: https://github.com/Fuzion24/JustTrustMe
+   Commit: 35efd07e93ad1e5633454fbc72dbf4b00c622932
+   Upstream license: https://github.com/Fuzion24/JustTrustMe/blob/master/License.md
+
+   The port keeps the upstream hook set and trust-all behavior, with
+   Android 4.4 (API 19) compatibility guards and these adjustments:
+   - X509TrustManagerExtensions.checkServerTrusted returns an
+     ArrayList<X509Certificate> (the upstream code returned the input array);
+   - org.apache.http.conn.ssl.SSLSocketFactory.isSecure returns Boolean.TRUE
+     instead of null;
+   - the Android N+ ExtendedTrustManagerImpl is kept in a separate class and is
+     only instantiated when Build.VERSION.SDK_INT >= 24.
+
+5. Xposed API (libs/xposed-api-82.jar; build-time only, not packaged in APK)
+   Copyright 2013 rovo89, Tungstwenty.
+   Licensed under the Apache License, Version 2.0.
+   Notice: licenses/XposedBridge-NOTICE.txt
+   Source: https://github.com/rovo89/XposedBridge
+
+   The jar is used only as a compile-time API reference; its classes are
+   provided at runtime by the installed Xposed framework.
+
+6. Module icon artwork (res/drawable-*/ic_launcher.png, artwork/)
+   Uses the Roboto font and Material Icons glyphs ("build", "settings").
+   Copyright Google LLC and contributors.
+   Licensed under the Apache License, Version 2.0.
+   License: licenses/Apache-2.0.txt
+   Roboto source: https://android.googlesource.com/platform/frameworks/base/
+   Material Icons source: https://github.com/google/material-design-icons

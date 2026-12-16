@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.stounium.tlsfix"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+
+    <application
+        android:icon="@drawable/ic_launcher"
+        android:label="TLS Fix"
+        android:allowBackup="false">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription"
+            android:value="Enables TLS 1.1/1.2 (platform) and TLS 1.2/1.3 (bundled Conscrypt) on Android 4.4; includes JustTrustMe-compatible certificate/pinning bypass." />
+        <meta-data android:name="xposedminversion" android:value="54" />
+    </application>
+</manifest>

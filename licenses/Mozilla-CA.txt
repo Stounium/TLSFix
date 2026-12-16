@@ -1,0 +1,16 @@
+Mozilla CA root certificates (assets/cacerts.pem)
+==================================================
+
+assets/cacerts.pem contains 121 X.509 root certificates from the Mozilla CA
+Certificate Program, maintained by Mozilla Contributors.
+
+The certificates are public CA data. The Mozilla CA certificate collection
+(certdata.txt from NSS) is distributed by Mozilla under the Mozilla Public
+License, Version 2.0; the license text is included in licenses/MPL-2.0.txt.
+
+Source:
+  https://wiki.mozilla.org/CA/Included_Certificates
+  https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/
+
+The PEM file was converted from the Mozilla root store for use as a fallback
+CA bundle; the certificates themselves were not modified.
